@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Foundery Companion",
-  "short_name": "Foundery",
+  "name": "Foundery Notes",
+  "short_name": "Foundery Notes",
   "description": "Sermon notes, messages and weekly reflections from The Foundery Church.",
   "start_url": "./",
   "scope": "./",
