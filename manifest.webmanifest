@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Foundery Companion",
+  "short_name": "Foundery",
+  "description": "Sermon notes, messages and weekly reflections from The Foundery Church.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f6f2",
+  "theme_color": "#171717",
+  "icons": [
+    {
+      "src": "assets/companion-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
