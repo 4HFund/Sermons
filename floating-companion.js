@@ -3,6 +3,25 @@
 'use strict';
 const q=(s,p=document)=>p.querySelector(s), qa=(s,p=document)=>Array.from(p.querySelectorAll(s));
 const library=!!q('.library-tools'), points=qa('article[id^="point-"]'), legacy=q(library?'.bottom-nav':'.nav');
+// Use the original sermon artwork in both guides, independent of the floating dock.
+if(!library){
+  const hero=q('.hero.peace');
+  const artwork=[
+    ['make-room-for-expectation','Make Room for Expectation'],
+    ['make-room-for-stillness','Make Room for Stillness']
+  ].find(([slug])=>location.pathname.split('/').includes(slug));
+  if(hero&&artwork){
+    const img=document.createElement('img');
+    img.src='../assets/'+artwork[0]+'.webp';
+    img.alt=artwork[1]+' — Advent sermon artwork, Pastor Bobby Westfall';
+    img.width=1536;img.height=864;img.fetchPriority='high';
+    const css=document.createElement('style');
+    css.textContent='.hero.peace.official-art{min-height:0!important;display:block;padding:0 16px;background:transparent;border:0}.hero.peace.official-art:before,.hero.peace.official-art:after{display:none}.hero.peace.official-art img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:14px}@media(min-width:760px){.hero.peace.official-art{padding:0 20px}}html[data-live=true] .hero.peace.official-art{display:none}@media print{.hero.peace.official-art{padding:0;max-width:600px}.hero.peace.official-art img{border-radius:0}}';
+    document.head.append(css);
+    img.addEventListener('load',()=>{hero.classList.add('official-art');hero.replaceChildren(img)},{once:true});
+    if(img.complete&&img.naturalWidth){hero.classList.add('official-art');hero.replaceChildren(img)}
+  }
+}
 if(!legacy || !('HTMLDialogElement' in window) || !HTMLDialogElement.prototype.showModal) return;
 const icons={home:'<path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/>',book:'<path d="M12 6c-3-3-7-3-10-2v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2zM12 6v15"/>',list:'<path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/>',note:'<path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M16 3l5 5M10 14l-1 4 4-1 8-8-3-3z"/>',more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',play:'<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',arrow:'<path d="m9 18 6-6-6-6"/>'};
 const icon=n=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[n]+'</svg>';
