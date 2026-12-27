@@ -102,7 +102,7 @@ async function check(browserType) {
         await page.locator('#slide-next').click();
         await page.waitForFunction(()=>document.querySelector('#sermon-slide-image')?.complete&&document.querySelector('#sermon-slide-image')?.naturalWidth===1920&&document.querySelector('#sermon-slide-image')?.src.endsWith('/2.webp'));
         assert.equal(await page.locator('#slide-count').innerText(),'2 of 39');
-        await page.locator('#slide-jump').selectOption('38');
+        await page.locator('#slide-jump').selectOption({value:'38'});
         assert.equal(await page.locator('#slide-jump').inputValue(),'38');
         assert.equal(await image.getAttribute('src'),'slides/39.webp');
         await image.evaluate(async img=>{await img.decode();if(img.naturalWidth!==1920)throw Error('Unexpected slide dimensions '+img.naturalWidth)});
