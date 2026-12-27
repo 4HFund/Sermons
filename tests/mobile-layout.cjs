@@ -48,6 +48,7 @@ async function check(browserType) {
         await page.locator('#search').fill('Wonder');
         assert.equal(await page.locator('.week:visible').count(),1);
         await page.locator('#search').fill('');
+        await page.locator('.library-head h2').click(); // dismiss input focus; dock returns when not typing
         await page.locator('[data-fd=mynotes]').click();
         await page.getByRole('heading',{name:'My notebook'}).waitFor();
         await page.locator('.fd-close').click();

@@ -164,6 +164,15 @@ body:not(.fd-no-fallback){padding-bottom:64px}
 @media print{.bottom-nav,.workspace,.header-tools,#preferences,.library-tools{display:none}.feature{color:#111;background:white}.feature-kicker,.feature-meta,.feature-summary{color:#222}}
 
 html[data-dark] .brand img{background:#fffdfa;border-radius:5px;padding:2px}
+@media(max-width:480px){
+  .weeks .week{grid-template-rows:auto auto;gap:4px 10px;padding:11px 0 7px}
+  .weeks .week-art{grid-column:1;grid-row:1}
+  .weeks .week-body{display:contents}
+  .weeks .week-heading{grid-column:2;grid-row:1}
+  .weeks .sermon-actions{grid-column:1/-1;grid-row:2;gap:0 17px;padding-left:0}
+  .weeks .sermon-actions .sermon-action:first-child{color:var(--forest)}
+  .weeks .sermon-actions .sermon-action:not(:first-child){color:var(--muted)}
+}
 </style></head><body><a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><a class="brand" href="./"><img src="./assets/foundery-logo.webp" width="240" height="123" alt="The Foundery Church"><span>Foundery Notes<small>The Foundery Church</small></span></a><div class="header-tools"><a class="header-search" href="#series" id="header-search" aria-label="Search messages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="search-label">Search</span></a><a class="church" href="https://thefoundery.church/">Church website</a></div></header>
 <main id="main">
