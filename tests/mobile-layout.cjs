@@ -92,6 +92,26 @@ async function check(browserType) {
       await page.locator('.fd-dock').waitFor();
       assert.equal(await page.locator('article[id^="point-"]').count(),13);
       assert.equal(await page.locator('textarea[data-note]').count(),27);
+      assert.equal(await page.locator('#slide-jump option').count(),39);
+      assert.ok(await page.locator('.companion-actions a[href="#sermon-slides"]').count());
+      if(width===390){
+        const image=page.locator('#sermon-slide-image');
+        await page.waitForFunction(()=>document.querySelector('#sermon-slide-image')?.naturalWidth===1920);
+        await page.locator('#slide-next').click();
+        await page.waitForFunction(()=>document.querySelector('#sermon-slide-image')?.complete&&document.querySelector('#sermon-slide-image')?.naturalWidth===1920&&document.querySelector('#sermon-slide-image')?.src.endsWith('/2.webp'));
+        assert.equal(await page.locator('#slide-count').innerText(),'2 of 39');
+        await page.locator('#slide-jump').selectOption('38');
+        await page.waitForFunction(()=>document.querySelector('#sermon-slide-image')?.complete&&document.querySelector('#sermon-slide-image')?.naturalWidth===1920&&document.querySelector('#sermon-slide-image')?.src.endsWith('/39.webp'));
+        assert.equal(await page.locator('#slide-count').innerText(),'39 of 39');
+        assert.ok(await page.locator('#slide-next').isDisabled());
+        await page.locator('#slide-prev').click();
+        assert.equal(await page.locator('#slide-count').innerText(),'38 of 39');
+        await page.locator('#slide-gallery summary').click();
+        assert.equal(await page.locator('#slide-thumbs button').count(),39);
+        await page.locator('#slide-thumbs button').first().click();
+        assert.equal(await page.locator('#slide-count').innerText(),'1 of 39');
+        await page.locator('#slide-gallery summary').click();
+      }
       await page.locator('[data-fd=more]').click();
       assert.deepEqual(await page.locator('.fd-content a[href*="churchcenter.com"]').evaluateAll(links=>links.map(a=>a.href)),formURLs);
       await page.locator('.fd-close').click();
