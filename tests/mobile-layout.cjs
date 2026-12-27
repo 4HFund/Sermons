@@ -50,7 +50,8 @@ async function check(browserType) {
         await page.locator('[data-fd=watch]').click();
         assert.ok(await page.locator('#watch-library').isVisible());
         assert.ok(!(await page.locator('#home-view').isVisible()));
-        assert.equal(await page.locator('.watch-row:visible').count(),4);
+        assert.equal(await page.locator('.watch-row:visible').count(),5);
+        assert.equal(await page.locator('.watch-row:visible').first().getAttribute('href'),'./a-time-to-build/#watch');
         await page.screenshot({path:'layout-screenshots/'+browserType.name()+'-watch-390.png'});
       }
       await page.locator('[data-fd=series]').click();
@@ -92,6 +93,8 @@ async function check(browserType) {
       await page.locator('.fd-dock').waitFor();
       assert.equal(await page.locator('article[id^="point-"]').count(),13);
       assert.equal(await page.locator('textarea[data-note]').count(),27);
+      assert.equal(await page.locator('#watch iframe').getAttribute('src'),'https://www.youtube-nocookie.com/embed/2qc929sUvnI?playsinline=1');
+      assert.equal(await page.locator('#watch a[href*="youtube.com/live/"]').getAttribute('href'),'https://www.youtube.com/live/2qc929sUvnI');
       assert.equal(await page.locator('#slide-jump option').count(),39);
       assert.ok(await page.locator('.companion-actions a[href="#sermon-slides"]').count());
       if(width===390){
