@@ -94,3 +94,6 @@ html[data-large] .workspace .workspace-row{min-height:124px}
 @media(max-width:360px){html[data-large] .workspace,html[data-large] .workspace.no-resume{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){html[data-app-ui] main>div:not([hidden]),html[data-app-ui] main>section:not([hidden]){animation:foundery-enter .19s ease-out}@keyframes foundery-enter{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}}
 @media print{.feature{display:block;box-shadow:none}.feature-image{display:none}.feature-copy{color:#111;background:white}.feature h1,.feature-meta,.feature-summary{color:#111}.week-space,.connect-panel,.home-series,.header-tools{display:none!important}}
+
+/* Square Foundery Notes app mark in the masthead. */
+.brand img{width:44px;height:44px;padding:0;border-radius:10px;background:#161616;object-fit:contain}@media(max-width:480px){.brand img{width:40px;height:40px;border-radius:9px}}@media(max-width:355px){.brand img{width:34px;height:34px;border-radius:8px}}
