@@ -28,6 +28,12 @@ async function check(browserType) {
       await page.locator('.fd-dock').waitFor();
       await page.evaluate(()=>document.fonts.ready);
       assert.ok(await page.evaluate(()=>document.fonts.check('700 24px Foundery Display')), 'publication font unavailable');
+      const formURLs=['https://thefounderychurch.churchcenter.com/people/forms/1045720','https://thefounderychurch.churchcenter.com/people/forms/1012707'];
+      assert.deepEqual(await page.locator('.connect-links a').evaluateAll(links=>links.map(a=>a.href)),formURLs);
+      assert.ok(await page.locator('.connect-links a').evaluateAll(links=>links.every(a=>a.target==='_blank'&&a.clientHeight>=44&&a.scrollWidth<=a.clientWidth+1)), 'connect links too small or overflowing');
+      await page.locator('[data-fd=more]').click();
+      assert.deepEqual(await page.locator('.fd-content a[href*="churchcenter.com"]').evaluateAll(links=>links.map(a=>a.href)),formURLs);
+      await page.locator('.fd-close').click();
       await page.locator('.series summary').evaluate(el=>el.scrollIntoView());
       await page.waitForFunction(()=>{const img=document.querySelector('.series-art img');return img.complete&&img.naturalWidth>0;});
       let d=await dimensions(page);
@@ -60,6 +66,9 @@ async function check(browserType) {
       await page.locator('.fd-dock').waitFor();
       assert.equal(await page.locator('article[id^="point-"]').count(),13);
       assert.equal(await page.locator('textarea[data-note]').count(),27);
+      await page.locator('[data-fd=more]').click();
+      assert.deepEqual(await page.locator('.fd-content a[href*="churchcenter.com"]').evaluateAll(links=>links.map(a=>a.href)),formURLs);
+      await page.locator('.fd-close').click();
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),`sermon guide overflow at ${width}`);
       if(width===390){await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:'layout-screenshots/'+browserType.name()+'-sermon-390.png'});await page.locator('#point-1').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));await page.screenshot({path:'layout-screenshots/'+browserType.name()+'-point-390.png'});}
       await page.close();
