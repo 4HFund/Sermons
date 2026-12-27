@@ -297,3 +297,38 @@ html[data-live=true] .card[id^=point-]{padding-top:22px}
 @media(max-width:480px){body>header,html[data-theme=dark] body>header{min-height:68px;padding:9px 19px}.fc-brand img{width:53px;height:36px}.fc-back{font-size:12px}.hero.peace,html[data-theme=dark] .hero.peace{padding-inline:18px}.intro,html[data-theme=dark] .intro{padding:19px 20px 12px}.intro h1{font-size:2.5rem}main{padding-inline:20px}.hope-quote{margin:20px 0 31px}.section-head{margin-top:32px}.card[id^=point-]{padding-top:27px}}
 @media(max-width:355px){.intro h1{font-size:2.15rem}.fc-brand{font-size:14px}.fc-brand small{font-size:10px}.fc-back{font-size:11px}.card h3{font-size:1.16rem}}
 }
+
+/* Dimensionally stable guide media and mobile reading layout. */
+@media screen {
+  .hero.peace img, .hero.peace.official-art img, .hero.peace.build-art img {
+    display:block; width:100%; max-width:100%; height:auto; max-height:none; aspect-ratio:16/9; object-fit:cover; border-radius:10px!important;
+  }
+  .hero.peace.official-art img {object-fit:contain}
+  .slide img, #sermon-slide-image {max-width:100%;height:auto;object-fit:contain}
+  .card, .intro, main, .hero, .foundery-advent-brand {min-width:0}
+  .card textarea, .field textarea, .card select, .card input:not([type=checkbox]):not([type=radio]) {max-width:100%;min-width:0}
+  .card, .card p, .card li, .field label {overflow-wrap:break-word}
+  .card .point-nav a {white-space:normal}
+  .intro .start-button {border-radius:9px}
+  .note-toggle {border-radius:9px}
+  @media(max-width:600px) {
+    body>header,html[data-theme=dark] body>header{min-height:66px;padding:9px 18px}
+    .hero.peace,html[data-theme=dark] .hero.peace{padding-inline:18px}
+    .intro,html[data-theme=dark] .intro{padding:18px 20px 12px}
+    .intro h1{font-size:clamp(2.15rem,9vw,2.85rem);line-height:1.05}
+    .intro .kicker{font-size:.72rem}
+    .intro .small{margin:9px 0 14px}
+    .progress-box{margin:12px 0 5px}
+    .reading-controls{margin-top:5px}
+    main{padding-inline:20px}
+    .card p,.card li{line-height:1.7}
+    .card[id^=point-]{padding-top:27px}
+    .hope-quote{margin:22px 0 27px}
+  }
+  @media(max-width:355px) {
+    main{padding-inline:16px}
+    .intro,html[data-theme=dark] .intro{padding-inline:16px}
+    .hero.peace,html[data-theme=dark] .hero.peace{padding-inline:16px}
+    .card h3{font-size:1.18rem}
+  }
+}

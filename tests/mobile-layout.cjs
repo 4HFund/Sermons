@@ -1,0 +1,60 @@
+/* Run with: npm install --no-save playwright; npx playwright install chromium webkit;
+   python3 -m http.server 8000 (from repo root); node tests/mobile-layout.cjs */
+const assert = require('node:assert/strict');
+const { chromium, webkit } = require('playwright');
+const base = process.env.TEST_URL || 'http://127.0.0.1:8000';
+const sizes = [320, 375, 390, 430, 768, 1280];
+async function dimensions(page) {
+  return page.evaluate(() => ({
+    width: document.documentElement.clientWidth,
+    scrollWidth: document.documentElement.scrollWidth,
+    art: [...document.querySelectorAll('.feature-image,.week-art,.series-art')].filter(e=>e.getClientRects().length).map(e=>{
+      const box=e.getBoundingClientRect(), img=e.querySelector('img'), r=img?.getBoundingClientRect();
+      return {width:box.width,height:box.height,imgWidth:r?.width,imgHeight:r?.height,loaded:img?.complete&&img.naturalWidth>0,series:e.classList.contains('series-art'),thumb:e.classList.contains('week-art')};
+    }),
+    archiveHeight:document.querySelector('.series summary')?.getBoundingClientRect().height,
+    buttons:[...document.querySelectorAll('.fd-actions>*')].map(e=>({text:e.textContent.trim(),w:e.clientWidth,s:e.scrollWidth}))
+  }));
+}
+async function check(browserType) {
+  const browser=await browserType.launch({headless:true});
+  try {
+    for (const width of sizes) {
+      const page=await browser.newPage({viewport:{width,height:844},deviceScaleFactor:1,hasTouch:width<660,colorScheme:'light',serviceWorkers:'block'});
+      await page.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
+      await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+      await page.locator('.fd-dock').waitFor();
+      await page.locator('.series summary').evaluate(el=>el.scrollIntoView());
+      await page.locator('.series-art img').evaluate(img=>img.decode());
+      let d=await dimensions(page);
+      assert.ok(d.scrollWidth<=d.width+1,`horizontal overflow at ${width}: ${JSON.stringify(d)}`);
+      assert.ok(d.archiveHeight<170,`series summary too tall: ${d.archiveHeight} at ${width}`);
+      const archive=d.art.find(a=>a.series);
+      assert.ok(archive.loaded&&Math.abs(archive.width/archive.height-1.6)<.05,`series artwork wrong ratio at ${width}: ${JSON.stringify(archive)}`);
+      assert.ok(Math.abs(archive.height-archive.imgHeight)<2,`image stretches outside frame at ${width}`);
+      await page.locator('.series summary').click();
+      assert.equal(await page.locator('.weeks article:visible').count(),5);
+      for (const image of await page.locator('.weeks .week-art img').all()) {await image.evaluate(img=>img.decode());}
+      d=await dimensions(page);
+      assert.ok(d.scrollWidth<=d.width+1,`expanded archive overflows at ${width}`);
+      for (const a of d.art.filter(a=>a.thumb||a.series)) assert.ok(a.height<110&&Math.abs(a.height-a.imgHeight)<2,`stretched thumbnail at ${width}: ${JSON.stringify(a)}`);
+      assert.ok(d.buttons.every(b=>b.s<=b.w+2),`dock label clipped at ${width}`);
+      if (width===390) {
+        await page.locator('#search').fill('Wonder');
+        assert.equal(await page.locator('.week:visible').count(),1);
+        await page.locator('#search').fill('');
+        await page.locator('[data-fd=mynotes]').click();
+        await page.getByRole('heading',{name:'My notebook'}).waitFor();
+        await page.locator('.fd-close').click();
+      }
+      await page.goto(base+'/a-time-to-build/',{waitUntil:'domcontentloaded'});
+      await page.locator('.fd-dock').waitFor();
+      assert.equal(await page.locator('article[id^="point-"]').count(),13);
+      assert.equal(await page.locator('textarea[data-note]').count(),27);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),`sermon guide overflow at ${width}`);
+      await page.close();
+      console.log(`PASS ${browserType.name()} ${width}px`);
+    }
+  } finally {await browser.close();}
+}
+(async()=>{await check(chromium);await check(webkit);})().catch(e=>{console.error(e);process.exit(1);});
