@@ -26,6 +26,8 @@ async function check(browserType) {
       await page.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
       await page.goto(base+'/',{waitUntil:'domcontentloaded'});
       await page.locator('.fd-dock').waitFor();
+      await page.evaluate(()=>document.fonts.ready);
+      assert.ok(await page.evaluate(()=>document.fonts.check('700 24px Foundery Display')), 'publication font unavailable');
       await page.locator('.series summary').evaluate(el=>el.scrollIntoView());
       await page.waitForFunction(()=>{const img=document.querySelector('.series-art img');return img.complete&&img.naturalWidth>0;});
       let d=await dimensions(page);
@@ -42,6 +44,7 @@ async function check(browserType) {
       assert.ok(d.scrollWidth<=d.width+1,`expanded archive overflows at ${width}`);
       for (const a of d.art.filter(a=>a.thumb||a.series)) assert.ok(a.height<110&&Math.abs(a.height-a.imgHeight)<2,`stretched thumbnail at ${width}: ${JSON.stringify(a)}`);
       assert.ok(d.buttons.every(b=>b.s<=b.w+2),`dock label clipped at ${width}`);
+      if (width===1280) {await page.locator('.series summary').click();await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.screenshot({path:'layout-screenshots/'+browserType.name()+'-home-1280.png'});}
       if (width===390) {
         await page.locator('.series summary').scrollIntoViewIfNeeded();await page.screenshot({path:'layout-screenshots/'+browserType.name()+'-archive-390.png'});
         await page.locator('.series summary').click();await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.screenshot({path:'layout-screenshots/'+browserType.name()+'-home-390.png'});
@@ -58,7 +61,7 @@ async function check(browserType) {
       assert.equal(await page.locator('article[id^="point-"]').count(),13);
       assert.equal(await page.locator('textarea[data-note]').count(),27);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),`sermon guide overflow at ${width}`);
-      if(width===390)await page.screenshot({path:'layout-screenshots/'+browserType.name()+'-sermon-390.png'});
+      if(width===390){await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:'layout-screenshots/'+browserType.name()+'-sermon-390.png'});await page.locator('#point-1').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));await page.screenshot({path:'layout-screenshots/'+browserType.name()+'-point-390.png'});}
       await page.close();
       console.log(`PASS ${browserType.name()} ${width}px`);
     }

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f8f6f1"><title>Foundery Notes | The Foundery Church</title><meta name="description" content="Sermon notes, messages and weekly reflections from The Foundery Church."><meta property="og:type" content="website">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f6f2"><title>Foundery Notes | The Foundery Church</title><meta name="description" content="Sermon notes, messages and weekly reflections from The Foundery Church."><meta property="og:type" content="website">
 <meta property="og:site_name" content="The Foundery Church">
 <meta property="og:title" content="Foundery Notes | The Foundery Church">
 <meta property="og:description" content="Follow along with the message, take notes, and carry what you learn into the week ahead.">
@@ -15,7 +15,7 @@
 <link rel="canonical" href="https://sermons.thefoundery.church/">
 
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/companion-logo.svg" type="image/svg+xml">
-<style>
+<link rel="stylesheet" href="./assets/fonts/typography.css"><link rel="preload" href="./assets/fonts/manrope-bold.woff" as="font" type="font/woff" crossorigin><style>
 :root{
   color-scheme:light;
   --paper:#f7f5ef;--white:#fffdfa;--ink:#222c26;--muted:#64695f;--line:#deded4;--soft:#eeeee5;
@@ -173,10 +173,130 @@ html[data-dark] .brand img{background:#fffdfa;border-radius:5px;padding:2px}
   .weeks .sermon-actions .sermon-action:first-child{color:var(--forest)}
   .weeks .sermon-actions .sermon-action:not(:first-child){color:var(--muted)}
 }
+/* The Foundery Notes — publication edition.  One system, built mobile-first. */
+:root{
+  --paper:#f7f6f2;--white:#fff;--ink:#211f1b;--muted:#69645c;--line:#dedbd3;--soft:#edeae3;
+  --copper:#a34323;--forest:#252621;--onforest:#fff;
+  --sans:"Foundery Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --display:"Foundery Display","Foundery Sans",system-ui,sans-serif;
+}
+html[data-dark]{--paper:#171715;--white:#22221f;--ink:#f4f0e8;--muted:#b9b5ac;--line:#403c35;--soft:#2e2c27;--copper:#f1a383;--forest:#e8e3d9;--onforest:#252621}
+html{scroll-padding-top:22px}
+body{font-family:var(--sans);font-weight:400;font-size:1rem;line-height:1.5}
+.site-header,main,footer{max-width:1200px;padding-inline:clamp(20px,4.8vw,48px)}
+.site-header{border:0;min-height:78px}
+.brand{gap:12px}
+.brand img{width:52px;height:43px}
+.brand span{font:700 1.13rem/1.12 var(--display);letter-spacing:-.055em}
+.brand small{font:400 .66rem/1.35 var(--sans);letter-spacing:.015em;margin-top:4px;color:var(--muted)}
+.header-search{width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:transparent}
+.header-search svg{width:20px;height:20px}
+main{padding-top:10px}
+.feature{display:flex;position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:400px;border-radius:17px;background:#191b19;color:#fff;align-items:flex-end;margin-bottom:22px}
+.feature-image{position:absolute;inset:0;order:0;width:100%;height:100%;aspect-ratio:auto;min-height:0;background:#191b19;z-index:-2}
+.feature-image img{object-position:center 59%}
+.feature-image::after{inset:0;background:linear-gradient(180deg,rgba(19,20,18,.02) 0%,rgba(19,20,18,.06) 24%,rgba(20,21,18,.58) 47%,rgba(20,21,18,.96) 69%,#171815 100%)}
+.feature-copy{position:relative;order:1;width:100%;padding:164px 22px 24px;min-width:0}
+.feature-kicker{color:#f9bd91;display:flex;align-items:center;gap:8px;font:700 .68rem/1.4 var(--sans);letter-spacing:.085em;text-transform:uppercase;margin-bottom:9px}
+.feature-kicker:before{content:"";display:block;width:16px;height:2px;border-radius:1px;background:#ff9b6a;flex:none}
+.feature h1{font:700 clamp(2.55rem,9.4vw,4.4rem)/1.035 var(--display);letter-spacing:-.06em;text-wrap:balance;margin:0 0 11px;color:#fff;}
+.feature-meta{color:#e7ded1;font-size:.8rem;line-height:1.35;font-weight:400;margin:0 0 12px}
+.feature-summary{font-size:.96rem;line-height:1.5;color:#f4f1e9;margin:0 0 19px;max-width:32em}
+.primary{border:0;border-radius:8px;background:#f8f5ed;color:#23221d;padding:13px 15px;min-height:50px;box-shadow:none;letter-spacing:-.015em;font-weight:700}
+.primary:hover{background:#fff;color:#1b1b17}
+.primary svg{width:21px;height:21px}
+.workspace{margin:0 0 38px;border:0;padding:0;gap:8px}
+.workspace-row{background:var(--white);border:1px solid var(--line);border-radius:11px;padding:12px 13px;gap:12px;min-height:70px}
+.workspace-row+.workspace-row{border:1px solid var(--line)}
+.workspace-row .work-icon{width:43px;height:43px;border-radius:50%;background:var(--soft);color:var(--copper)}
+.workspace-row .work-icon svg{width:20px;height:20px}
+.work-content strong{font:700 .97rem/1.3 var(--display);letter-spacing:-.026em}
+.work-content small{font-size:.77rem;line-height:1.3}
+.workspace-row>svg{color:var(--copper)}
+.workspace-row:hover{border-color:var(--copper);background:var(--white)}
+.section-top h2,.library-head h2{font:700 clamp(1.5rem,4.2vw,2rem)/1.08 var(--display);letter-spacing:-.055em}
+.library-head{margin-bottom:18px;align-items:center}
+.library-head .count{font-size:.78rem;color:var(--muted);font-weight:400;letter-spacing:0}
+.library-tools{margin-bottom:23px}
+#search{background:var(--soft);border:1px solid transparent;border-radius:8px;font-size:1rem;min-height:51px;padding:12px 14px 12px 43px}
+#search:focus{background:var(--white);border-color:var(--copper);outline-offset:1px}
+.groups{gap:27px}
+.library-group-title{font:700 .72rem/1.35 var(--sans);letter-spacing:.055em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.week{padding:13px 0;gap:13px;align-items:center}
+.week-art,.series-art{border-radius:6px}
+.week-heading>a{font:700 1rem/1.21 var(--display);letter-spacing:-.025em}
+.week-heading .muted{font-size:.75rem;line-height:1.4;font-weight:400}
+.sermon-actions{gap:0 17px}
+.sermon-action{font-size:.83rem;font-weight:700;min-height:44px}
+.sermon-action svg{width:16px;height:16px}
+.series{border:1px solid var(--line);border-radius:12px;background:var(--white)}
+.series summary{padding:13px;grid-template-columns:112px minmax(0,1fr) 22px;gap:13px;min-height:87px}
+.series-title{font:700 1.15rem/1.2 var(--display);letter-spacing:-.045em}
+.series-meta{font-size:.79rem;line-height:1.35;margin-top:5px}
+.series-chevron{color:var(--copper);width:19px;height:19px}
+.weeks{padding:0 13px 4px}
+.weeks .week{padding:12px 0 7px;align-items:start}
+.weeks .week-body{gap:0}
+.weeks .sermon-actions .sermon-action:first-child{color:var(--copper)}
+.weeks .sermon-actions .sermon-action:not(:first-child){color:var(--muted)}
+#series{margin-bottom:46px}
+.watch-row{padding:13px 0;min-height:72px}
+.watch-row .play-icon{width:43px;height:43px;border-radius:50%;background:var(--soft);border:0}
+.watch-row .play-icon svg{width:19px;height:19px}
+.watch-row strong{font:700 .96rem/1.3 var(--display);letter-spacing:-.022em}
+.watch-row small{font-size:.77rem}
+@media(min-width:660px){
+  .feature{min-height:410px;align-items:center;margin-bottom:25px}
+  .feature-copy{width:56%;padding:44px 42px}
+  .feature-image{inset:0 0 0 auto;width:65%}
+  .feature-image img{object-position:center 48%}
+  .feature-image::after{background:linear-gradient(90deg,#191b19 0%,rgba(25,27,25,.96) 6%,rgba(25,27,25,.8) 19%,rgba(25,27,25,.08) 62%,rgba(25,27,25,.05) 100%)}
+  .feature h1{font-size:clamp(2.8rem,5.3vw,4.6rem)}
+  .feature-copy .primary{width:auto;min-width:215px;margin-top:4px}
+  .header-search{width:auto;border:0;padding:0 4px}
+  .workspace{align-items:stretch;margin-bottom:44px;gap:14px}
+  .workspace.no-resume{grid-template-columns:minmax(0,1fr)}
+  .workspace-row+.workspace-row{padding-left:13px}
+  .workspace.no-resume #open-notes{border:1px solid var(--line);padding-left:13px}
+  .groups{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:38px}
+  .series summary{grid-template-columns:128px minmax(0,1fr) 22px}
+  .series-art{aspect-ratio:16/10}
+}
+@media(min-width:1050px){.site-header{min-height:83px}.feature{min-height:420px}.feature-copy{padding:49px 48px}.feature-image{width:65%}.groups{gap:48px}}
+@media(max-width:480px){
+  .site-header{min-height:70px}.brand img{width:43px;height:39px}.brand span{font-size:1.1rem}
+  main{padding-top:4px}.feature{border-radius:13px;min-height:0;margin-bottom:17px}
+  .feature-copy{padding:160px 18px 20px}
+  .feature h1{font-size:clamp(2.3rem,9.2vw,3.04rem);line-height:1.06}
+  .feature-summary{font-size:.93rem;margin-bottom:16px}
+  .feature-meta{font-size:.77rem}
+  .workspace{margin-bottom:31px}
+  .workspace-row{min-height:68px}
+  .workspace-row:first-child[hidden]+.workspace-row{border-top:1px solid var(--line)}
+  .week{grid-template-columns:88px minmax(0,1fr)}
+  .series summary{grid-template-columns:104px minmax(0,1fr) 19px}
+  .weeks .week{grid-template-columns:75px minmax(0,1fr);grid-template-rows:auto auto;gap:3px 10px;padding:10px 0 5px}
+  .weeks .week-art{grid-column:1;grid-row:1}
+  .weeks .week-body{display:contents}
+  .weeks .week-heading{grid-column:2;grid-row:1}
+  .weeks .sermon-actions{grid-column:1/-1;grid-row:2;gap:0 17px}
+}
+@media(max-width:355px){
+  .site-header,main,footer{padding-inline:14px}
+  .brand img{width:38px;height:35px}
+  .brand span{font-size:1rem}
+  .feature-copy{padding:143px 15px 17px}
+  .feature h1{font-size:2.23rem}
+  .series summary{grid-template-columns:88px minmax(0,1fr) 18px;gap:9px;padding:10px}
+  .weeks .week{grid-template-columns:66px minmax(0,1fr)}
+  .weeks .sermon-actions{gap:0 11px}
+}
+@media print{.feature{min-height:0;background:white;color:#111}.feature-image{position:static;width:100%;height:auto}.feature-image img{position:static;height:auto}.feature-copy{padding:12px}.feature h1,.feature-meta,.feature-summary{color:#111}}
+
 </style></head><body><a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><a class="brand" href="./"><img src="./assets/foundery-logo.webp" width="240" height="123" alt="The Foundery Church"><span>Foundery Notes<small>The Foundery Church</small></span></a><div class="header-tools"><a class="header-search" href="#series" id="header-search" aria-label="Search messages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="search-label">Search</span></a><a class="church" href="https://thefoundery.church/">Church website</a></div></header>
 <main id="main">
-<section class="feature" aria-labelledby="featured"><div class="feature-copy"><p class="feature-kicker" id="featured-label">This week's message</p><h1 id="featured">A Time to Build</h1><p class="feature-meta">December 27, 2026 <span aria-hidden="true">·</span> Isaiah 43</p><p class="feature-summary">God’s call to build a stronger, healthier church.</p><a class="primary" href="./a-time-to-build/">Read sermon notes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div><figure class="feature-image"><img src="./assets/a-time-to-build.webp" width="706" height="1536" alt="The Foundery Church congregation facing the stage" fetchpriority="high"></figure></section>
+<section class="feature" aria-labelledby="featured"><div class="feature-copy"><p class="feature-kicker" id="featured-label">This Sunday’s message</p><h1 id="featured">A Time to Build</h1><p class="feature-meta">December 27, 2026 <span aria-hidden="true">·</span> Isaiah 43</p><p class="feature-summary">God’s call to build a stronger, healthier church.</p><a class="primary" href="./a-time-to-build/">Open sermon notes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div><figure class="feature-image"><img src="./assets/a-time-to-build.webp" width="706" height="1536" alt="The Foundery Church congregation facing the stage" fetchpriority="high"></figure></section>
 <section class="workspace" id="personal" aria-label="Your notebook">
 <a class="workspace-row" id="resume" hidden><span class="work-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-3-3-7-3-10-2v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2zM12 6v15"/></svg></span><span class="work-content"><strong>Continue reading</strong><small id="resume-title"></small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
 <button type="button" class="workspace-row" id="open-notes"><span class="work-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13v16H4zM8 4v16M11 9h3M11 13h3"/></svg></span><span class="work-content"><strong>My notebook</strong><small id="note-summary">Personal notes saved on this device</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
@@ -193,4 +313,4 @@ html[data-dark] .brand img{background:#fffdfa;border-radius:5px;padding:2px}
 <details id="preferences"><summary>Reading preferences</summary><div class="preferences"><button id="theme" type="button" aria-pressed="false">Dark mode</button><button id="size" type="button" aria-pressed="false">Larger text</button></div><p class="note" id="offline-ready">Previously downloaded guides can be read offline when supported by your browser.</p></details></div></main>
 <footer><span>The Foundery Church · Foundery Notes</span><a href="https://thefoundery.church/">Church website</a></footer>
 <nav class="bottom-nav" aria-label="Quick navigation"><a href="#main">Home</a><a href="#series">Messages</a><a href="#watch-library">Watch</a><a href="#personal">Notebook</a></nav>
-<script>(()=>{const root=document.documentElement,search=document.getElementById('search'),items=[...document.querySelectorAll('.week')],status=document.getElementById('search-status');function read(k){try{return localStorage.getItem(k)}catch(e){return null}}function write(k,v){try{localStorage.setItem(k,v)}catch(e){}}const theme=document.getElementById('theme'),size=document.getElementById('size');function setTheme(on){root.toggleAttribute('data-dark',on);theme.setAttribute('aria-pressed',String(on));theme.textContent=on?'Light mode':'Dark mode';write('foundery-reading-dark',JSON.stringify(on));document.querySelector('meta[name=theme-color]').content=on?'#191d19':'#f8f6f1'}function setSize(on){root.toggleAttribute('data-large',on);size.setAttribute('aria-pressed',String(on));size.textContent=on?'Standard text':'Larger text';write('foundery-sermon-reading-size',on?'large':'normal')}setTheme(read('foundery-reading-dark')===null?(read('foundery-library-dark')===null?matchMedia('(prefers-color-scheme: dark)').matches:read('foundery-library-dark')==='1'):read('foundery-reading-dark')==='true');const savedSize=read('foundery-sermon-reading-size');setSize(savedSize?savedSize!=='normal':read('foundery-library-large')==='1');if(savedSize==='extra')write('foundery-sermon-reading-size','extra');theme.addEventListener('click',()=>setTheme(!root.hasAttribute('data-dark')));size.addEventListener('click',()=>setSize(!root.hasAttribute('data-large')));const recent=document.getElementById('recent-group'),archive=document.getElementById('archive-group');const series=archive.querySelector('details');let beforeSearch=false;let searching=false;search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();let n=0;if(q&&!searching){beforeSearch=series.open;searching=true}items.forEach(el=>{const match=!q||(el.textContent+" "+(el.dataset.search||"")).toLowerCase().includes(q);el.hidden=!match;if(match)n++});recent.hidden=!recent.querySelector('.week:not([hidden])');archive.hidden=!archive.querySelector('.week:not([hidden])');if(q){series.open=true}else if(searching){series.open=beforeSearch;searching=false}status.textContent=q?(n?n+' matching '+(n===1?'message':'messages'):'No messages match your search.') : ''});const guides=[['./make-room-for-expectation/','Make Room for Expectation','foundery-make-room-2026-11-29-v1'],['./make-room-for-stillness/','Make Room for Stillness','foundery-make-room-2026-12-06-v1'],['./make-room-for-wonder/','Make Room for Wonder','foundery-make-room-2026-12-13-v1'],['./make-room-for-others/','Make Room for Others','foundery-make-room-2026-12-20-v1'],['./make-room-for-the-king/','Make Room for the King','foundery-make-room-2026-12-24-v1'],['./a-time-to-build/','A Time to Build','foundery-a-time-to-build-2026-12-27-v1']];const noteCount=g=>{try{return Object.values(JSON.parse(read(g[2])||'{}')).filter(v=>typeof v==='string'&&v.trim()).length}catch(e){return 0}};const getPosition=g=>{const p=Number(read(g[2]+'-position'));return Number.isInteger(p)&&p>0&&p<=100?p:0};let last=guides.find(g=>g[0]===read('foundery-last-sermon'));if(!last||!(getPosition(last)||noteCount(last)))last=guides.slice().reverse().find(g=>getPosition(g)||noteCount(g));if(last&&(getPosition(last)||noteCount(last))){const resume=document.getElementById('resume'),position=getPosition(last);resume.href=last[0]+(position?'#point-'+position:'');resume.hidden=false;document.getElementById('resume-title').textContent=last[1]+(position?' · Point '+position:'')}else{document.getElementById('personal').classList.add('no-resume')}document.querySelectorAll('a[href]').forEach(a=>{const g=guides.find(g=>a.getAttribute('href').split('#')[0]===g[0]);if(g)a.addEventListener('click',()=>write('foundery-last-sermon',g[0]))});let count=guides.reduce((n,g)=>n+noteCount(g),0);if(count)document.getElementById('note-summary').textContent=count+' saved '+(count===1?'entry':'entries')+' on this device';document.getElementById('open-notes').addEventListener('click',()=>{let b=document.querySelector('[data-fd=mynotes]');if(b)b.click();else location.href=last?last[0]+'#notes':guides[guides.length-1][0]+'#notes'});document.getElementById('header-search').addEventListener('click',()=>setTimeout(()=>search.focus(),160));if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(()=>{document.getElementById('offline-ready').textContent='Offline guides are available after the app finishes downloading them. Video requires internet.'})})();</script><script src="./floating-companion.js?v=20261227-3" defer></script></body></html>
+<script>(()=>{const root=document.documentElement,search=document.getElementById('search'),items=[...document.querySelectorAll('.week')],status=document.getElementById('search-status');function read(k){try{return localStorage.getItem(k)}catch(e){return null}}function write(k,v){try{localStorage.setItem(k,v)}catch(e){}}const theme=document.getElementById('theme'),size=document.getElementById('size');function setTheme(on){root.toggleAttribute('data-dark',on);theme.setAttribute('aria-pressed',String(on));theme.textContent=on?'Light mode':'Dark mode';write('foundery-reading-dark',JSON.stringify(on));document.querySelector('meta[name=theme-color]').content=on?'#171715':'#f7f6f2'}function setSize(on){root.toggleAttribute('data-large',on);size.setAttribute('aria-pressed',String(on));size.textContent=on?'Standard text':'Larger text';write('foundery-sermon-reading-size',on?'large':'normal')}setTheme(read('foundery-reading-dark')===null?(read('foundery-library-dark')===null?matchMedia('(prefers-color-scheme: dark)').matches:read('foundery-library-dark')==='1'):read('foundery-reading-dark')==='true');const savedSize=read('foundery-sermon-reading-size');setSize(savedSize?savedSize!=='normal':read('foundery-library-large')==='1');if(savedSize==='extra')write('foundery-sermon-reading-size','extra');theme.addEventListener('click',()=>setTheme(!root.hasAttribute('data-dark')));size.addEventListener('click',()=>setSize(!root.hasAttribute('data-large')));const recent=document.getElementById('recent-group'),archive=document.getElementById('archive-group');const series=archive.querySelector('details');let beforeSearch=false;let searching=false;search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();let n=0;if(q&&!searching){beforeSearch=series.open;searching=true}items.forEach(el=>{const match=!q||(el.textContent+" "+(el.dataset.search||"")).toLowerCase().includes(q);el.hidden=!match;if(match)n++});recent.hidden=!recent.querySelector('.week:not([hidden])');archive.hidden=!archive.querySelector('.week:not([hidden])');if(q){series.open=true}else if(searching){series.open=beforeSearch;searching=false}status.textContent=q?(n?n+' matching '+(n===1?'message':'messages'):'No messages match your search.') : ''});const guides=[['./make-room-for-expectation/','Make Room for Expectation','foundery-make-room-2026-11-29-v1'],['./make-room-for-stillness/','Make Room for Stillness','foundery-make-room-2026-12-06-v1'],['./make-room-for-wonder/','Make Room for Wonder','foundery-make-room-2026-12-13-v1'],['./make-room-for-others/','Make Room for Others','foundery-make-room-2026-12-20-v1'],['./make-room-for-the-king/','Make Room for the King','foundery-make-room-2026-12-24-v1'],['./a-time-to-build/','A Time to Build','foundery-a-time-to-build-2026-12-27-v1']];const noteCount=g=>{try{return Object.values(JSON.parse(read(g[2])||'{}')).filter(v=>typeof v==='string'&&v.trim()).length}catch(e){return 0}};const getPosition=g=>{const p=Number(read(g[2]+'-position'));return Number.isInteger(p)&&p>0&&p<=100?p:0};let last=guides.find(g=>g[0]===read('foundery-last-sermon'));if(!last||!(getPosition(last)||noteCount(last)))last=guides.slice().reverse().find(g=>getPosition(g)||noteCount(g));if(last&&(getPosition(last)||noteCount(last))){const resume=document.getElementById('resume'),position=getPosition(last);resume.href=last[0]+(position?'#point-'+position:'');resume.hidden=false;document.getElementById('resume-title').textContent=last[1]+(position?' · Point '+position:'')}else{document.getElementById('personal').classList.add('no-resume')}document.querySelectorAll('a[href]').forEach(a=>{const g=guides.find(g=>a.getAttribute('href').split('#')[0]===g[0]);if(g)a.addEventListener('click',()=>write('foundery-last-sermon',g[0]))});let count=guides.reduce((n,g)=>n+noteCount(g),0);if(count)document.getElementById('note-summary').textContent=count+' saved '+(count===1?'entry':'entries')+' on this device';document.getElementById('open-notes').addEventListener('click',()=>{let b=document.querySelector('[data-fd=mynotes]');if(b)b.click();else location.href=last?last[0]+'#notes':guides[guides.length-1][0]+'#notes'});document.getElementById('header-search').addEventListener('click',()=>setTimeout(()=>search.focus(),160));if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(()=>{document.getElementById('offline-ready').textContent='Offline guides are available after the app finishes downloading them. Video requires internet.'})})();</script><script src="./floating-companion.js?v=20261227-4" defer></script></body></html>
