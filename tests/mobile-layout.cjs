@@ -96,12 +96,16 @@ async function check(browserType) {
       assert.ok(await page.locator('.companion-actions a[href="#sermon-slides"]').count());
       if(width===390){
         const image=page.locator('#sermon-slide-image');
+        // Verify all slide assets, including repeated artwork, are served locally.
+        for(let slide=1;slide<=39;slide++){const response=await page.request.get(base+'/a-time-to-build/slides/'+slide+'.webp');assert.ok(response.ok(),'Slide '+slide+' missing: '+response.status());}
         await page.waitForFunction(()=>document.querySelector('#sermon-slide-image')?.naturalWidth===1920);
         await page.locator('#slide-next').click();
         await page.waitForFunction(()=>document.querySelector('#sermon-slide-image')?.complete&&document.querySelector('#sermon-slide-image')?.naturalWidth===1920&&document.querySelector('#sermon-slide-image')?.src.endsWith('/2.webp'));
         assert.equal(await page.locator('#slide-count').innerText(),'2 of 39');
         await page.locator('#slide-jump').selectOption('38');
-        await page.waitForFunction(()=>document.querySelector('#sermon-slide-image')?.complete&&document.querySelector('#sermon-slide-image')?.naturalWidth===1920&&document.querySelector('#sermon-slide-image')?.src.endsWith('/39.webp'));
+        assert.equal(await page.locator('#slide-jump').inputValue(),'38');
+        assert.equal(await image.getAttribute('src'),'slides/39.webp');
+        await image.evaluate(async img=>{await img.decode();if(img.naturalWidth!==1920)throw Error('Unexpected slide dimensions '+img.naturalWidth)});
         assert.equal(await page.locator('#slide-count').innerText(),'39 of 39');
         assert.ok(await page.locator('#slide-next').isDisabled());
         await page.locator('#slide-prev').click();

@@ -48,7 +48,9 @@ function show(n){
  if(img.complete){if(img.naturalWidth)loaded();else failed();}
 }
 img.addEventListener('load',loaded);img.addEventListener('error',failed);
-prev.onclick=()=>show(current-1);next.onclick=()=>show(current+1);jump.onchange=()=>show(Number(jump.value));
+prev.onclick=()=>show(current-1);next.onclick=()=>show(current+1);
+function jumpToSelected(){const selected=Number(jump.value);if(Number.isFinite(selected)&&selected!==current)show(selected);}
+jump.addEventListener('input',jumpToSelected);jump.addEventListener('change',jumpToSelected);
 full.onclick=async()=>{if(document.fullscreenElement){await document.exitFullscreen();return;}if(viewer.requestFullscreen){try{await viewer.requestFullscreen();return;}catch(e){}}window.open(url(current),'_blank','noopener');};
 document.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement===viewer?'Exit full screen':'Full screen';});
 img.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY;},{passive:true});
