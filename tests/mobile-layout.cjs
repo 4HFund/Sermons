@@ -34,7 +34,7 @@ async function check(browserType) {
       assert.ok(Math.abs(archive.height-archive.imgHeight)<2,`image stretches outside frame at ${width}`);
       await page.locator('.series summary').click();
       assert.equal(await page.locator('.weeks article:visible').count(),5);
-      for (const image of await page.locator('.weeks .week-art img').all()) {await image.evaluate(img=>img.decode());}
+      for (const image of await page.locator('.weeks .week-art img').all()) {await image.evaluate(img=>{img.scrollIntoView({block:'center',behavior:'instant'});return img.decode()});}
       d=await dimensions(page);
       assert.ok(d.scrollWidth<=d.width+1,`expanded archive overflows at ${width}`);
       for (const a of d.art.filter(a=>a.thumb||a.series)) assert.ok(a.height<110&&Math.abs(a.height-a.imgHeight)<2,`stretched thumbnail at ${width}: ${JSON.stringify(a)}`);
