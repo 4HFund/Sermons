@@ -1,6 +1,8 @@
 /* Run with: npm install --no-save playwright; npx playwright install chromium webkit;
    python3 -m http.server 8000 (from repo root); node tests/mobile-layout.cjs */
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+fs.mkdirSync('layout-screenshots',{recursive:true});
 const { chromium, webkit } = require('playwright');
 const base = process.env.TEST_URL || 'http://127.0.0.1:8000';
 const sizes = [320, 375, 390, 430, 768, 1280];
@@ -25,7 +27,7 @@ async function check(browserType) {
       await page.goto(base+'/',{waitUntil:'domcontentloaded'});
       await page.locator('.fd-dock').waitFor();
       await page.locator('.series summary').evaluate(el=>el.scrollIntoView());
-      await page.locator('.series-art img').evaluate(img=>img.decode());
+      await page.waitForFunction(()=>{const img=document.querySelector('.series-art img');return img.complete&&img.naturalWidth>0;});
       let d=await dimensions(page);
       assert.ok(d.scrollWidth<=d.width+1,`horizontal overflow at ${width}: ${JSON.stringify(d)}`);
       assert.ok(d.archiveHeight<170,`series summary too tall: ${d.archiveHeight} at ${width}`);
@@ -34,12 +36,15 @@ async function check(browserType) {
       assert.ok(Math.abs(archive.height-archive.imgHeight)<2,`image stretches outside frame at ${width}`);
       await page.locator('.series summary').click();
       assert.equal(await page.locator('.weeks article:visible').count(),5);
-      for (const image of await page.locator('.weeks .week-art img').all()) {await image.evaluate(img=>{img.scrollIntoView({block:'center',behavior:'instant'});return img.decode()});}
+      for (const image of await page.locator('.weeks .week-art img').all()) {await image.scrollIntoViewIfNeeded();await image.evaluate(img=>{img.loading='eager';});}
+      await page.waitForFunction(()=>[...document.querySelectorAll('.weeks .week-art img')].every(img=>img.complete&&img.naturalWidth>0));
       d=await dimensions(page);
       assert.ok(d.scrollWidth<=d.width+1,`expanded archive overflows at ${width}`);
       for (const a of d.art.filter(a=>a.thumb||a.series)) assert.ok(a.height<110&&Math.abs(a.height-a.imgHeight)<2,`stretched thumbnail at ${width}: ${JSON.stringify(a)}`);
       assert.ok(d.buttons.every(b=>b.s<=b.w+2),`dock label clipped at ${width}`);
       if (width===390) {
+        await page.locator('.series summary').scrollIntoViewIfNeeded();await page.screenshot({path:'layout-screenshots/'+browserType.name()+'-archive-390.png'});
+        await page.locator('.series summary').click();await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.screenshot({path:'layout-screenshots/'+browserType.name()+'-home-390.png'});
         await page.locator('#search').fill('Wonder');
         assert.equal(await page.locator('.week:visible').count(),1);
         await page.locator('#search').fill('');
@@ -52,6 +57,7 @@ async function check(browserType) {
       assert.equal(await page.locator('article[id^="point-"]').count(),13);
       assert.equal(await page.locator('textarea[data-note]').count(),27);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),`sermon guide overflow at ${width}`);
+      if(width===390)await page.screenshot({path:'layout-screenshots/'+browserType.name()+'-sermon-390.png'});
       await page.close();
       console.log(`PASS ${browserType.name()} ${width}px`);
     }
