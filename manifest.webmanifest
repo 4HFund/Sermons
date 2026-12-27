@@ -2,18 +2,21 @@
   "id": "./",
   "name": "Foundery Notes",
   "short_name": "Foundery Notes",
-  "description": "Sermon notes, messages and weekly reflections from The Foundery Church.",
+  "description": "Sermon notes, Scripture, messages and personal reflections from The Foundery Church.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f6f5f1",
-  "theme_color": "#171717",
+  "display_override": ["standalone"],
+  "background_color": "#f6f4ef",
+  "theme_color": "#f6f4ef",
+  "categories": ["lifestyle", "education"],
   "icons": [
-    {
-      "src": "assets/companion-logo.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
+    {"src": "assets/app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "assets/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "assets/app-icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Message library", "short_name": "Messages", "url": "./#series", "icons": [{"src":"assets/app-icon-192.png","sizes":"192x192"}]},
+    {"name": "Message replays", "short_name": "Watch", "url": "./#watch-library", "icons": [{"src":"assets/app-icon-192.png","sizes":"192x192"}]}
   ]
 }

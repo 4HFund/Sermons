@@ -19,7 +19,7 @@ async function dimensions(page) {
   }));
 }
 async function check(browserType) {
-  const browser=await browserType.launch({headless:true});
+  const browser=await browserType.launch({headless:true,...(process.env.LOCAL_CHROMIUM&&browserType.name()==='chromium'?{executablePath:process.env.LOCAL_CHROMIUM,args:['--no-sandbox','--disable-dev-shm-usage']}: {})});
   try {
     for (const width of sizes) {
       const page=await browser.newPage({viewport:{width,height:844},deviceScaleFactor:1,hasTouch:width<660,colorScheme:'light',serviceWorkers:'block'});
@@ -34,6 +34,28 @@ async function check(browserType) {
       await page.locator('[data-fd=more]').click();
       assert.deepEqual(await page.locator('.fd-content a[href*="churchcenter.com"]').evaluateAll(links=>links.map(a=>a.href)),formURLs);
       await page.locator('.fd-close').click();
+      assert.ok(await page.locator('#home-view').isVisible());
+      assert.ok(!(await page.locator('#series').isVisible()));
+      assert.ok(await page.locator('#install-app').isVisible());
+      if(width===390||width===1280){
+        await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+        await page.screenshot({path:'layout-screenshots/'+browserType.name()+'-home-'+width+'.png'});
+      }
+      if(width===390){
+        await page.locator('#install-app').click();
+        await page.getByRole('heading',{name:'Add to home screen'}).waitFor();
+        assert.equal(await page.locator('.fd-install-steps li').count(),3);
+        await page.screenshot({path:'layout-screenshots/'+browserType.name()+'-install-390.png'});
+        await page.locator('.fd-close').click();
+        await page.locator('[data-fd=watch]').click();
+        assert.ok(await page.locator('#watch-library').isVisible());
+        assert.ok(!(await page.locator('#home-view').isVisible()));
+        assert.equal(await page.locator('.watch-row:visible').count(),4);
+        await page.screenshot({path:'layout-screenshots/'+browserType.name()+'-watch-390.png'});
+      }
+      await page.locator('[data-fd=series]').click();
+      assert.ok(await page.locator('#series').isVisible());
+      assert.ok(!(await page.locator('#home-view').isVisible()));
       await page.locator('.series summary').evaluate(el=>el.scrollIntoView());
       await page.waitForFunction(()=>{const img=document.querySelector('.series-art img');return img.complete&&img.naturalWidth>0;});
       let d=await dimensions(page);
@@ -50,10 +72,10 @@ async function check(browserType) {
       assert.ok(d.scrollWidth<=d.width+1,`expanded archive overflows at ${width}`);
       for (const a of d.art.filter(a=>a.thumb||a.series)) assert.ok(a.height<110&&Math.abs(a.height-a.imgHeight)<2,`stretched thumbnail at ${width}: ${JSON.stringify(a)}`);
       assert.ok(d.buttons.every(b=>b.s<=b.w+2),`dock label clipped at ${width}`);
-      if (width===1280) {await page.locator('.series summary').click();await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.screenshot({path:'layout-screenshots/'+browserType.name()+'-home-1280.png'});}
+      if (width===1280) {await page.locator('.series summary').click();await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.screenshot({path:'layout-screenshots/'+browserType.name()+'-messages-1280.png'});}
       if (width===390) {
         await page.locator('.series summary').scrollIntoViewIfNeeded();await page.screenshot({path:'layout-screenshots/'+browserType.name()+'-archive-390.png'});
-        await page.locator('.series summary').click();await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.screenshot({path:'layout-screenshots/'+browserType.name()+'-home-390.png'});
+        await page.locator('.series summary').click();await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.screenshot({path:'layout-screenshots/'+browserType.name()+'-messages-390.png'});
         await page.locator('#search').fill('Wonder');
         assert.equal(await page.locator('.week:visible').count(),1);
         await page.locator('#search').fill('');
@@ -61,6 +83,10 @@ async function check(browserType) {
         await page.locator('[data-fd=mynotes]').click();
         await page.getByRole('heading',{name:'My notebook'}).waitFor();
         await page.locator('.fd-close').click();
+        await page.locator('.fd-actions a[href="#main"]').click();
+        assert.ok(await page.locator('#home-view').isVisible());
+        await page.goBack();
+        assert.ok(await page.locator('#series').isVisible());
       }
       await page.goto(base+'/a-time-to-build/',{waitUntil:'domcontentloaded'});
       await page.locator('.fd-dock').waitFor();
@@ -76,4 +102,4 @@ async function check(browserType) {
     }
   } finally {await browser.close();}
 }
-(async()=>{await check(chromium);await check(webkit);})().catch(e=>{console.error(e);process.exit(1);});
+(async()=>{await check(chromium);if(!process.env.LOCAL_CHROMIUM)await check(webkit);})().catch(e=>{console.error(e);process.exit(1);});
