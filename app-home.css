@@ -97,3 +97,34 @@ html[data-large] .workspace .workspace-row{min-height:124px}
 
 /* Square Foundery Notes app mark in the masthead. */
 .brand img{width:44px;height:44px;padding:0;border-radius:10px;background:#161616;object-fit:contain}@media(max-width:480px){.brand img{width:40px;height:40px;border-radius:9px}}@media(max-width:355px){.brand img{width:34px;height:34px;border-radius:8px}}
+
+/* 2027 Foundery visual identity: bright paper, blueprint navy, orange. */
+html{--paper:#f5f7f8;--white:#fff;--ink:#102937;--soft:#edf2f4;--line:#d7e1e6;--copper:#b84508;--muted:#546773}
+html[data-dark]{--paper:#0d202d;--white:#172f3d;--ink:#f4f7f8;--soft:#223e4e;--line:#365160;--copper:#ffae76;--muted:#bacad3}
+.brand img{width:48px;height:48px;background:transparent;border-radius:50%;object-fit:contain}
+.site-header{border-color:var(--line)}
+.notes-masthead{display:grid;align-items:center;grid-template-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:16px;background:var(--white);margin:0 0 18px;overflow:hidden;text-align:center;grid-column:1/-1}
+.notes-brand-art{display:block;width:100%;height:auto;margin:auto;max-width:330px}
+.notes-masthead-copy{padding:0 17px 20px}
+.masthead-kicker{margin:0 0 6px;font:800 .65rem/1.4 var(--sans);letter-spacing:.12em;color:var(--copper)}
+.notes-masthead h2{font:800 clamp(1.55rem,4.4vw,2.5rem)/1.12 var(--display);letter-spacing:-.045em;margin:0 0 7px;color:var(--ink)}
+.notes-masthead-copy>p:last-child{color:var(--muted);font:400 .94rem/1.5 var(--sans);margin:0;max-width:30em}
+.feature{background:#102937;border-radius:17px;box-shadow:0 8px 24px #10293717}
+.feature-image{background:#102937}
+.feature-image:after{background:linear-gradient(180deg,transparent 79%,#10293720)}
+.feature-kicker{color:#ffb385;letter-spacing:.1em}
+.feature-kicker:before{background:#f47720}
+.feature h1{font:800 clamp(2.1rem,8vw,3.7rem)/1.04 var(--display);letter-spacing:-.045em;color:#fff}
+.feature-meta{color:#d4e0e8}
+.feature-summary{color:#f1f5f7}
+.feature-copy .primary{background:#f47720;color:#102937;font-weight:800}
+.feature-copy .primary:hover{background:#ff9853;color:#102937}
+.week-space h2,.home-series h2,.connect-panel h2{font-weight:800}
+.workspace .workspace-row,.workspace.no-resume #open-notes,.connect-links,.archive-feature{box-shadow:0 2px 10px #10293708}
+.workspace .work-icon{background:var(--soft);color:var(--copper)}
+html[data-app-ui] .fd-dock.fd-library{border-color:var(--line)}
+@media(min-width:660px){.notes-masthead{grid-template-columns:minmax(0,0.8fr) minmax(0,1fr);text-align:left;column-gap:26px;margin-bottom:18px}.notes-brand-art{max-width:360px}.notes-masthead-copy{padding:24px 28px 24px 0}.feature,.feature-image{min-height:336px}.feature-copy{padding:32px}.feature h1{font-size:clamp(2.65rem,5vw,4.3rem)}}
+@media(min-width:1120px){.notes-masthead{column-gap:42px}.notes-brand-art{max-width:390px}.feature,.feature-image{min-height:345px}.feature-copy{padding:42px}.feature h1{font-size:4rem}}
+@media(max-width:480px){.brand img{width:40px;height:40px;border-radius:50%}.notes-brand-art{max-width:270px}.notes-masthead{margin-bottom:14px}.notes-masthead-copy{padding-bottom:15px}.feature h1{font-size:clamp(2.2rem,8.8vw,3.1rem)}}
+@media(max-width:355px){.brand img{width:34px;height:34px}.notes-brand-art{max-width:240px}}
+@media print{.notes-masthead{display:none}.feature{background:white}.feature h1,.feature-meta,.feature-summary{color:#111}}
